@@ -82,7 +82,7 @@ python task4_boundary_probes.py   # 决策平面 + 概率探针
 |---|---|---|
 | Task #1（二维，三分类） | LogisticRegression(max_iter=500) | 91.1%（41/45） |
 | Task #1（二维，三分类） | RandomForestClassifier(n_estimators=100) | 95.6%（43/45） |
-| Task #2 / #3（三维，二分类） | LogisticRegression(max_iter=1000) | 一个平面就能分开两类 |
+| Task #2 / #3（三维，二分类） | LogisticRegression(max_iter=1000) | 训练集 97.0%（97/100） |
 | Task #4 回放第 300 帧 | 保存的快照 | 训练 97.1%，验证 91.1%（41/45） |
 
 随机森林多对 2 朵花，边界是台阶状的，概率图也更碎。报告里会把这两张图放在一起对比。
