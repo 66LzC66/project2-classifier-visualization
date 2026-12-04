@@ -76,21 +76,21 @@ classDiagram
     direction LR
 
     class IrisFlowers {
-        +X : ndarray (150, 2) petal length, petal width in cm
-        +y : ndarray (150,) 0 setosa / 1 versicolor / 2 virginica
+        +X : 150 by 2 array, petal length and width in cm
+        +y : 150 labels, setosa 0 versicolor 1 virginica 2
     }
 
     class FittedClassifier {
-        +classes_ : ndarray
+        +classes_ : array of the trained labels
+        +coef_ : array of weights
+        +intercept_ : array of bias
         +predict_proba(X) ndarray
-        +coef_
-        +intercept_
     }
 
     class SavedStates {
-        +weights : ndarray (301, 2, 3)
-        +biases : ndarray (301, 3)
-        +history : 301 epochs of train / validation accuracy
+        +weights : 301 by 2 by 3 array, one state per epoch
+        +biases : 301 by 3 array
+        +history : 301 epochs of train and validation accuracy
     }
 
     class main {
@@ -103,7 +103,7 @@ classDiagram
 
     class tasks {
         <<plotting module>>
-        +INK, COLORS, PASTEL, NAMES, XLIM, YLIM
+        +palette : INK COLORS PASTEL NAMES XLIM YLIM
         +plot_regions(ax, xx, yy, region, X, y) None
         +plot_probabilities(axes, xx, yy, probabilities, class_names) None
         +plot_boundary_3d(ax, model, X, y) None
@@ -115,15 +115,15 @@ classDiagram
         <<Task 4 extension>>
         +build_inputs()
         +correctness(state, scaler, X, y, index) int
-        +main() writes 3 outputs
+        +main()
     }
 
     class task4_boundary_probes {
         <<Task 4 extension>>
         +build_model()
         +plane_mesh(model) ndarray
-        +probe_grid(X3) ndarray (1815, 3)
-        +main() writes 1 output
+        +probe_grid(X3) ndarray
+        +main()
     }
 
     main ..> IrisFlowers : loads
