@@ -5,8 +5,9 @@ Coursework for *Python Programming* (SZU). The goal is not to build a better cla
 decision boundary looks like in 3D, and how all of that changes while it learns.
 
 Every figure in this repository is produced by Matplotlib from the supplied pipeline in
-[main.py](main.py). No model is retrained for a plot — the plotting functions receive an already
-fitted model and only draw it.
+[main.py](main.py). No model is retrained in order to be drawn — the plotting functions receive an
+already fitted model and only draw it. The one exception is the self-contained Task #4 probe script,
+which refits the same binary model so it can run on its own.
 
 ## The setup
 
@@ -73,7 +74,6 @@ ASSIGNMENT.md                  the four task sheets, condensed into readable tex
 
 ```mermaid
 classDiagram
-    direction LR
 
     class IrisFlowers {
         +X : 150 by 2 array, petal length and width in cm
@@ -128,7 +128,7 @@ classDiagram
 
     main ..> IrisFlowers : loads
     main ..> FittedClassifier : fits, never plots itself
-    main ..> tasks : hands over axes + fitted model
+    main ..> tasks : hands over axes and fitted model
     tasks ..> IrisFlowers : scatters
     task4_learning_replay ..> SavedStates : replays
     task4_learning_replay ..> tasks : reuses draw_frame
