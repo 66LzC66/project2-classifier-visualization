@@ -75,7 +75,7 @@ def plot_boundary_3d(ax, model, X, y):
 def plot_probability_3d(ax, model, X, y):
     # TODO D: sample a 3D grid and show a class probability with a fixed scale.
     # Supplement the volume with slices if helpful. Label all three features.
-    """在3D空间里画"概率体积"，让模型预测每个点是 virginica 的概率，用颜色（viridis）把概率画成"彩色点云" model,X,y和TODO-C相同；"""
+    """在3D空间里画"概率体积"，让模型预测每个点是 virginica 的概率，用颜色（viridis_r）把概率画成"彩色点云" model,X,y和TODO-C相同；"""
     x2v = np.linspace(X[:,0].min(), X[:,0].max(), 11) # x2 取 11 点
     x3v = np.linspace(X[:,1].min(), X[:,1].max(), 15) # x3 取 15 点
     x4v = np.linspace(X[:,2].min(), X[:,2].max(), 11) # x4 取 11 点
